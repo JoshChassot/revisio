@@ -1,0 +1,383 @@
+/* Interface texts, French and English. t(key, params), tn(key, n, params) for plurals. */
+'use strict';
+const I18N = {
+  fr: {
+    'nav.library': 'Bibliothèque', 'nav.favorites': 'Favoris', 'nav.instructions': 'Instructions', 'nav.settings': 'Réglages',
+    'side.collections': 'Collections',
+    'n.decks.one': '{n} deck', 'n.decks.other': '{n} decks',
+    'n.cards.one': '{n} carte', 'n.cards.other': '{n} cartes',
+    'n.questions.one': '{n} question', 'n.questions.other': '{n} questions',
+
+    'btn.cancel': 'Annuler', 'btn.confirm': 'Confirmer', 'btn.import': 'Importer', 'btn.new': 'Nouveau', 'btn.add': 'Ajouter', 'btn.resume': 'Reprendre',
+    'btn.copy': 'Copier', 'btn.remove': 'Retirer', 'btn.replace': 'Remplacer', 'btn.addKey': 'Ajouter une clé', 'btn.save': 'Enregistrer', 'btn.delete': 'Supprimer',
+    'btn.close': 'Fermer', 'btn.create': 'Créer', 'btn.move': 'Déplacer', 'btn.change': 'Changer', 'btn.stop': 'Arrêter', 'btn.quit': 'Quitter', 'btn.finish': 'Terminer', 'btn.reset': 'Réinitialiser',
+
+    'lib.all': 'Tous les decks', 'lib.none': 'Sans collection', 'lib.importTip': 'Importer des fichiers JSON (Ctrl+O)', 'lib.search': 'Rechercher decks, cartes, questions',
+    'lib.type': 'Type de deck', 'lib.typeAll': 'Tout', 'lib.typeCards': 'Flashcards', 'lib.typeQuiz': 'Quiz',
+    'lib.sort': 'Trier', 'lib.sortName': 'Par nom', 'lib.sortOpened': 'Ouverts récemment', 'lib.sortUpdated': 'Modifiés récemment',
+    'lib.tags': 'Tags', 'lib.clearTags': 'Effacer', 'lib.decks': 'Decks', 'lib.content': 'Contenu', 'lib.recent': 'Récents',
+    'lib.noResult': 'Aucun résultat', 'lib.noResultText': 'Rien ne correspond à cette recherche.',
+    'lib.noMatch': 'Aucun deck avec ces filtres', 'lib.noMatchText': 'Change le type ou les tags sélectionnés.',
+    'lib.noDirect': 'Aucun deck directement dans cette collection : ouvre une sous-collection.', 'lib.emptyCol': 'Collection vide', 'lib.emptyColText': 'Importe des fichiers JSON ou crée un deck ici.',
+    'pill.weak.one': '{n} à revoir', 'pill.weak.other': '{n} à revoir', 'pill.new': 'Nouveau', 'pill.done': 'Su',
+    'welcome.title': 'Bienvenue dans Revisio', 'welcome.text': 'Range tes decks de flashcards et de quiz dans des collections, révise-les et passe des quiz. Commence par importer tes fichiers JSON, ou laisse Claude créer des decks à partir d’un cours.',
+    'welcome.claude': 'Créer avec Claude', 'welcome.drop': 'Astuce : glisse des fichiers .json ou un PDF directement dans la fenêtre.', 'welcome.format': 'Voir le format JSON',
+
+    'col.new': 'Nouvelle collection', 'col.collapse': 'Replier', 'col.expand': 'Déplier', 'col.noneOption': 'Aucune collection', 'col.menu': 'Options de la collection',
+    'col.subs': 'Sous-collections', 'col.name': 'Nom', 'col.namePh': 'Ex. Semestre 3', 'col.parent': 'Dans', 'col.root': 'Racine (aucune)',
+    'col.help': 'Les collections servent à trier tes decks. Elles existent seulement dans l’appli, pas sur le disque.',
+    'col.title': 'Collection', 'col.newSub': 'Nouvelle sous-collection', 'col.up': 'Monter', 'col.down': 'Descendre',
+    'col.export': 'Exporter en JSON', 'col.exportSub': 'Un fichier par deck, sous-collections en dossiers', 'col.exportPick': 'Choisis le dossier où exporter',
+    'col.delete': 'Supprimer la collection', 'col.deleteSub': 'Les decks ne sont pas supprimés',
+    'col.deleteQ': 'Supprimer « {name} » ?', 'col.deleteText': 'Ses decks et ses sous-collections remontent dans la collection parente. Aucun deck n’est supprimé.',
+
+    'deck.new': 'Nouveau deck', 'deck.newTip': 'Créer un deck vide (Ctrl+N)', 'deck.notFound': 'Deck introuvable', 'deck.notFoundText': 'Ce deck a peut-être été supprimé.',
+    'deck.edit': 'Modifier le deck', 'deck.editSub': 'Titre, sujet, collection, tags', 'deck.export': 'Exporter en JSON', 'deck.exportSub': 'Fichier au format v2, réimportable',
+    'deck.more': 'Plus d’options', 'deck.typeCards': 'Flashcards', 'deck.typeQuiz': 'Quiz', 'deck.created': 'créé le {d}', 'deck.updated': 'modifié le {d}',
+    'deck.type': 'Type', 'deck.title': 'Titre', 'deck.subject': 'Sujet', 'deck.subjectPh': 'Ex. Marketing – Chapitre 3 (facultatif)', 'deck.collection': 'Collection',
+    'deck.tags': 'Tags', 'deck.tagsPh': 'Séparés par des virgules, ex. examen, chapitre 3',
+    'deck.move': 'Déplacer vers…', 'deck.duplicate': 'Dupliquer', 'deck.copyJson': 'Copier le JSON', 'deck.copyJsonSub': 'Dans le presse-papiers, pour une IA ou un message',
+    'deck.resetProgress': 'Réinitialiser la progression', 'deck.resetProgressSub': 'Statistiques, quiz en pause et tentatives de ce deck',
+    'deck.delete': 'Supprimer le deck', 'deck.deleteSub': 'Avec ses cartes et sa progression',
+    'deck.copyOf': '{title} (copie)', 'deck.resetQ': 'Réinitialiser ce deck ?', 'deck.resetText': 'Les statistiques, les tentatives et le quiz en pause de ce deck seront effacés. Les cartes restent.',
+    'deck.deleteQ': 'Supprimer « {title} » ?', 'deck.deleteText': 'Le deck, ses cartes et sa progression seront supprimés. Exporte-le d’abord si tu veux garder une copie.',
+
+    'mode.label': 'Filtre', 'mode.all': 'Tout', 'mode.weak': 'À revoir', 'mode.unseen': 'Non vues', 'mode.fav': 'Favoris',
+    'mode.cardsLabel': 'Cartes à réviser', 'mode.questionsLabel': 'Questions du quiz',
+    'tile.cards': 'Cartes', 'tile.known': 'Sues', 'tile.weak': 'À revoir', 'tile.unseen': 'Non vues',
+    'tile.questions': 'Questions', 'tile.seen': 'Vues', 'tile.weakQ': 'À retravailler', 'tile.best': 'Meilleur score',
+    'flash.reverse': 'Inverser recto et verso', 'flash.reverseSub': 'Afficher la réponse, retrouver la question', 'flash.shuffle': 'Mélanger les cartes', 'flash.start': 'Réviser · {n}',
+    'attempt.all': 'toutes les questions', 'attempt.weak': 'à retravailler', 'attempt.unseen': 'non vues', 'attempt.fav': 'favoris', 'attempt.exam': 'mode examen', 'attempt.retry': 'erreurs',
+    'quiz.paused': 'Quiz en pause', 'quiz.pausedSub': '{a} réponse(s) sur {n}', 'quiz.examMode': 'Mode examen', 'quiz.examSub': 'Pas de correction avant la fin, chronomètre affiché',
+    'quiz.newQuiz': 'Nouveau quiz', 'quiz.start': 'Commencer', 'quiz.attempts': 'Dernières tentatives', 'quiz.pausedToast': 'Quiz mis en pause, reprends-le depuis le deck',
+
+    'items.cards': 'Cartes', 'items.questions': 'Questions', 'items.of': '{a} sur {b}', 'items.filter': 'Filtrer',
+    'items.score': '{ok}/{n} justes', 'items.noneMatch': 'Aucun élément', 'items.none': 'Aucun élément pour l’instant. Ajoute-en avec le bouton Ajouter.',
+    'kind.tfShort': 'Vrai / Faux', 'kind.multiShort': 'Choix multiples · {n} options', 'kind.singleShort': '{n} options',
+    'kind.single': 'Choix unique', 'kind.multi': 'Choix multiples', 'kind.tf': 'Vrai / Faux',
+
+    'fav.none': 'Aucun favori', 'fav.noneText': 'Touche l’étoile pendant une révision, un quiz ou dans l’éditeur pour garder une carte ou une question ici.',
+    'fav.remove': 'Retirer des favoris', 'fav.cards': 'Cartes · {n}', 'fav.study': 'Réviser', 'fav.questions': 'Questions · {n}', 'fav.quiz': 'Faire le quiz',
+    'fav.cardsTitle': 'Cartes favorites', 'fav.questionsTitle': 'Questions favorites',
+
+    'ed.newCard': 'Nouvelle carte', 'ed.newQuestion': 'Nouvelle question', 'ed.editCard': 'Modifier la carte', 'ed.editQuestion': 'Modifier la question',
+    'ed.front': 'Recto', 'ed.back': 'Verso', 'ed.question': 'Question', 'ed.type': 'Type', 'ed.explanation': 'Explication', 'ed.explanationPh': 'Pourquoi la bonne réponse est juste (facultatif)',
+    'ed.source': 'Source', 'ed.sourcePh': 'Ex. Slides 3, p. 12 (facultatif)', 'ed.mdHelp': 'Mise en forme légère : **gras**, *italique*, lignes commençant par "- " pour une liste. Ctrl+Entrée enregistre.',
+    'ed.statsCard': 'Revue {n} fois, sue {ok} fois.', 'ed.statsQ': 'Répondue {n} fois, {ok} bonne(s) réponse(s).', 'ed.neverCard': 'Jamais révisée.', 'ed.neverQ': 'Jamais répondue.',
+    'ed.fav': 'Favori', 'ed.addFav': 'Ajouter aux favoris', 'ed.reset': 'Réinitialiser la progression', 'ed.correct': 'Bonne réponse',
+    'ed.optionsSingle': 'Options · touche le rond pour marquer la bonne réponse', 'ed.optionsMulti': 'Options · touche les ronds pour marquer les bonnes réponses',
+    'ed.markCorrect': 'Option {l} correcte', 'ed.option': 'Option {l}', 'ed.delOption': 'Supprimer l’option {l}', 'ed.addOption': 'Ajouter une option',
+    'ed.delCardQ': 'Supprimer cette carte ?', 'ed.delQuestionQ': 'Supprimer cette question ?', 'ed.delText': 'Elle sera retirée du deck avec sa progression.',
+    'ed.resetQ': 'Réinitialiser la progression ?', 'ed.resetText': 'Les statistiques de cet élément seront effacées.',
+
+    'imp.pick': 'Choisis les fichiers JSON à importer', 'imp.title': 'Importer', 'imp.titleClaude': 'Decks créés par Claude',
+    'imp.conflictLabel': 'Deck déjà présent', 'imp.replace': 'Remplacer', 'imp.copy': 'Copie', 'imp.skip': 'Ignorer', 'imp.include': 'Importer ce deck',
+    'imp.legacy': 'ancien format, converti', 'imp.conflict': 'Un deck avec le même identifiant existe déjà : « {title} »',
+    'imp.invalid.one': '{n} entrée ignorée', 'imp.invalid.other': '{n} entrées ignorées', 'imp.entry': 'Entrée {n}', 'imp.preview': 'Aperçu',
+    'imp.into': 'Ranger dans', 'imp.tags': 'Ajouter des tags', 'imp.replaceHelp': 'Remplacer garde la place du deck et la progression des cartes qui ont le même identifiant.',
+    'imp.commit.one': 'Importer {n} deck', 'imp.commit.other': 'Importer {n} decks',
+
+    'gen.title': 'Générer avec Claude', 'gen.run': 'Générer', 'gen.pick': 'Choisir un document', 'gen.pickSub': 'PDF, texte ou Markdown. Tu peux aussi le glisser dans la fenêtre.',
+    'gen.kinds': 'Créer', 'gen.both': 'Les deux', 'gen.count': 'Nombre d’éléments par deck', 'gen.auto': 'Auto', 'gen.lang': 'Langue des decks', 'gen.langAuto': 'Celle du document',
+    'gen.split': 'Un deck par chapitre', 'gen.splitSub': 'Si le document en contient plusieurs', 'gen.instructions': 'Consignes (facultatif)',
+    'gen.instructionsPh': 'Ex. insiste sur les définitions, ignore l’annexe, questions de niveau examen',
+    'gen.note': 'Modèle : {model}. Le document est envoyé à l’API Claude d’Anthropic et l’usage est facturé sur ton compte API. Tu pourras vérifier et renommer les decks avant de les importer.',
+    'gen.running': 'Génération en cours', 'gen.phase.upload': 'Envoi du document…', 'gen.phase.thinking': 'Claude lit le document…', 'gen.phase.writing': 'Rédaction…',
+    'gen.phase.checking': 'Vérification des decks…', 'gen.phaseWriting': 'Rédaction des cartes… {n} caractères', 'gen.cancelled': 'Génération arrêtée.', 'gen.docs': 'Documents',
+
+    'help.intro': 'Trois façons de transformer un cours en decks avec Claude :',
+    'help.apiTitle': 'Avec une clé API', 'help.apiText': 'Tu déposes ton PDF dans Revisio et les decks sont créés directement. Payé à l’usage sur console.anthropic.com (quelques centimes à environ 0,60 $ par cours).',
+    'help.deskTitle': 'Avec Claude Desktop (ton abonnement)', 'help.deskText': 'Connecte Revisio à Claude Desktop, puis glisse ton PDF dans Claude et demande les decks : ils arrivent ici tout seuls. Sans coût en plus.',
+    'help.anyTitle': 'Avec n’importe quelle IA', 'help.anyText': 'Copie la consigne, colle-la avec ton document dans l’IA de ton choix, puis importe le fichier JSON obtenu.',
+    'key.title': 'Clé API Claude', 'key.steps': 'Ouvre la console Anthropic et connecte-toi.\nVa dans **API Keys** et crée une clé.\nCopie-la et colle-la ci-dessous.',
+    'key.openConsole': 'Ouvrir la console', 'key.privacy': 'La clé est rangée dans le trousseau sécurisé du système (Gestionnaire d’identification sur Windows) et ne sert qu’à appeler l’API Claude.',
+    'key.testing': 'Vérification de la clé…', 'key.savedKeychain': 'Clé enregistrée dans le trousseau du système', 'key.savedLocal': 'Clé enregistrée localement',
+    'key.saveAnyway': 'Enregistrer sans vérifier', 'key.removeQ': 'Retirer la clé API ?', 'key.removeText': 'La génération depuis un PDF ne sera plus possible tant que tu n’as pas remis de clé.', 'key.removed': 'Clé retirée',
+
+    'study.left.one': '{n} restante', 'study.left.other': '{n} restantes', 'status.new': 'Nouvelle', 'status.weak': 'À revoir', 'status.known': 'Sue',
+    'study.reversed': 'inversé', 'study.reveal': 'Afficher la réponse', 'study.hintReveal': 'afficher', 'study.edit': 'Modifier', 'study.fav': 'Favori',
+    'study.again': 'À revoir', 'study.againSub': 'revient plus tard', 'study.knew': 'Je savais', 'study.knewSub': 'carte suivante', 'study.undo': 'Annuler la dernière note',
+    'study.done': 'Session terminée', 'study.doneText': '{n} en {d} · {p} % sues du premier coup.',
+    'study.redoMissed.one': 'Revoir la carte ratée', 'study.redoMissed.other': 'Revoir les {n} ratées', 'study.undone': 'Dernière note annulée', 'study.missedSuffix': 'ratées',
+    'key.space': 'Espace', 'key.esc': 'Échap', 'key.enter': 'Entrée',
+
+    'quiz.qOf': 'Question {i} sur {n}', 'quiz.deleted': 'Cette question a été supprimée.', 'quiz.next': 'suivante', 'quiz.multiHint': 'Plusieurs réponses possibles',
+    'quiz.true': 'Vrai', 'quiz.false': 'Faux', 'quiz.trueKey': 'V', 'quiz.falseKey': 'F', 'quiz.correct': 'Correct', 'quiz.incorrect': 'Incorrect · bonne réponse : {a}', 'quiz.incorrectShort': 'Incorrect',
+    'quiz.source': 'Source', 'quiz.seeResult': 'Voir le résultat', 'quiz.nextQ': 'Question suivante', 'quiz.checkFinish': 'Valider et terminer', 'quiz.checkNext': 'Valider et continuer',
+    'quiz.check': 'Valider', 'quiz.hintAnswer': 'répondre', 'quiz.pause': 'pause',
+    'result.vsLast': 'par rapport à la dernière tentative', 'result.retry.one': 'Refaire l’erreur', 'result.retry.other': 'Refaire les {n} erreurs', 'result.restart': 'Recommencer',
+    'result.review': 'Corrigé', 'result.all': 'Toutes {n}', 'result.wrong': 'Ratées {n}', 'result.right': 'Réussies {n}', 'result.yours': 'Ta réponse', 'result.good': 'Bonne réponse', 'result.nothing': 'Rien ici.',
+
+    'set.general': 'Général', 'set.lang': 'Langue', 'set.theme': 'Thème', 'set.themeAuto': 'Auto', 'set.themeLight': 'Clair', 'set.themeDark': 'Sombre',
+    'set.study': 'Révision', 'set.shuffleQ': 'Mélanger l’ordre des questions', 'set.shuffleO': 'Mélanger les réponses', 'set.shuffleOSub': 'Évite de retenir la position de la bonne réponse',
+    'set.claude': 'Claude · génération depuis un PDF', 'set.apiKey': 'Clé API', 'set.keyKeychain': 'Enregistrée dans le trousseau du système', 'set.keyLocal': 'Enregistrée localement (trousseau indisponible)', 'set.keyNone': 'Aucune clé',
+    'set.model': 'Modèle', 'set.modelSub': 'Utilisé pour créer les decks', 'model.opus': 'Claude Opus 5.5 (recommandé)', 'model.sonnet': 'Claude Sonnet 5.5 (environ 2× moins cher)', 'model.haiku': 'Claude Haiku 5.5 (le moins cher)',
+    'set.claudeNote': 'La clé API est facturée à l’usage, séparément d’un abonnement Claude.ai. Pour un cours de 30 pages, compte environ 0,50 $ avec Opus 5.5.',
+    'desk.title': 'Claude Desktop · connecteur', 'desk.row': 'Connecteur Revisio', 'desk.checking': 'Vérification…', 'desk.notFound': 'Claude Desktop n’a pas été trouvé sur cet ordinateur.',
+    'desk.download': 'Télécharger Claude Desktop', 'desk.connected': 'Connecté', 'desk.otherCopy': 'Connecté à une autre copie de Revisio', 'desk.update': 'Mettre à jour', 'desk.notConnected': 'Pas encore connecté', 'desk.connect': 'Connecter',
+    'desk.snippet': 'Copier la configuration manuelle', 'desk.snippetSub': 'À coller dans claude_desktop_config.json si la connexion automatique échoue',
+    'desk.howto': 'Une fois connecté, redémarre Claude Desktop. Glisse ensuite ton PDF dans Claude et écris par exemple : *« Crée les flashcards et un quiz de ce cours dans Revisio, collection Semestre 3 / Marketing »*. Les decks apparaissent ici tout seuls. Ça passe par ton abonnement Claude, sans clé API.',
+    'desk.confirmTitle': 'Connecter Revisio à Claude Desktop ?', 'desk.confirmText': 'Revisio ajoute son connecteur dans le fichier de configuration de Claude Desktop ({path}). Une copie de sauvegarde du fichier est faite avant. Redémarre ensuite Claude Desktop.',
+    'desk.installed': 'Connecté. Redémarre Claude Desktop (Quitter puis relancer).', 'desk.removeQ': 'Retirer le connecteur ?', 'desk.removeText': 'Claude Desktop ne pourra plus créer de decks dans Revisio.', 'desk.removed': 'Connecteur retiré', 'desk.snippetCopied': 'Configuration copiée',
+    'set.data': 'Données', 'set.exportAll': 'Exporter tous les decks', 'set.exportAllSub': 'Un fichier JSON par deck, rangés en dossiers selon les collections',
+    'set.backup': 'Exporter une sauvegarde complète', 'set.backupSub': 'Decks, collections, progression et favoris dans un seul fichier', 'set.restore': 'Restaurer une sauvegarde', 'set.restoreSub': 'Fusionnée avec la bibliothèque actuelle',
+    'set.restoreQ': 'Restaurer cette sauvegarde ?', 'set.restoreText': 'Les decks de la sauvegarde remplacent ceux qui ont le même identifiant. Le reste de ta bibliothèque est gardé.', 'set.restoreBtn': 'Restaurer',
+    'set.openData': 'Ouvrir le dossier des données', 'set.openDataSub': 'Une copie automatique de la bibliothèque est gardée chaque jour (les 10 dernières)',
+    'set.danger': 'Zone sensible', 'set.resetAll': 'Réinitialiser toute la progression', 'set.resetAllSub': 'Statistiques, favoris, tentatives. Les decks ne sont pas touchés.',
+    'set.resetAllQ': 'Tout réinitialiser ?', 'set.resetAllText': 'Les statistiques de toutes les cartes et questions, les tentatives de quiz et les favoris seront effacés.', 'set.resetAllBtn': 'Tout effacer',
+    'set.about': 'format de deck JSON v2 · données stockées sur cet ordinateur',
+
+    'ins.sub': 'Le format JSON des decks, à suivre à la main ou à donner à une IA.',
+    'ins.aiTitle': 'Faire créer des decks par une IA', 'ins.aiText': 'Copie la consigne complète (format, règles, exemples), colle-la dans ChatGPT, Claude ou une autre IA avec ton cours, enregistre la réponse dans un fichier .json et importe-le.',
+    'ins.aiBtn': 'Copier pour une IA', 'ins.shortTitle': 'En bref',
+    'ins.shortList': 'Un deck est un fichier **.json**. Deux types : **flashcards** (recto / verso) et **quiz** (questions à choix).\nImporte avec le bouton **Importer** ou en glissant les fichiers dans la fenêtre. Un fichier peut aussi contenir une liste de decks.\nExporte un deck avec le bouton ⤓ de sa page, ou toute la bibliothèque depuis les Réglages.\nLes decks sont rangés dans l’appli avec des **collections** et des **tags**, indépendamment des dossiers du disque.',
+    'ins.structTitle': 'Structure d’un deck', 'ins.field': 'Champ', 'ins.value': 'Valeur',
+    'ins.structRows': 'format|`2`\ntype|`"flashcards"` ou `"quiz"`\ntitle|Titre du deck\nsubject|Facultatif. Ex. « Marketing – Chapitre 3 »\ntags|Facultatif. Liste de mots-clés, ex. `["examen", "chapitre 3"]`\nid|Facultatif. Identifiant du deck : réimporter un fichier avec le même id permet de remplacer le deck en gardant la progression\nitems|La liste des cartes ou des questions',
+    'ins.cardsTitle': 'Flashcards', 'ins.cardsText': 'Chaque carte a un `front` (recto : question ou terme) et un `back` (verso : réponse).',
+    'ins.quizTitle': 'Quiz',
+    'ins.quizList': '`"kind": "single"` : une seule bonne réponse. `answer` est la **position** de la bonne option en partant de **0** (0 = 1re option, 1 = 2e…).\n`"kind": "multi"` : plusieurs bonnes réponses. `answer` est une liste de positions, ex. `[0, 2]`.\n`"kind": "truefalse"` : `answer` vaut `true` ou `false`, sans `options`.\n`explanation` (pourquoi c’est juste) et `source` (ex. « Slides 3, p. 12 ») sont facultatifs.\nLes `id` des cartes et questions sont facultatifs : Revisio les attribue (c001, q001…).',
+    'ins.mdTitle': 'Mise en forme', 'ins.mdText': 'Les textes acceptent une mise en forme légère : **gras** avec `**texte**`, *italique* avec `*texte*`, des retours à la ligne (`\\n` dans le JSON) et des listes (lignes commençant par `- ` ou `1. `).',
+    'ins.claudeTitle': 'Directement avec Claude',
+    'ins.claudeList': '**Clé API** : glisse un PDF dans Revisio, Claude crée les decks et tu les vérifies avant l’import.\n**Claude Desktop** : connecte Revisio dans les Réglages, puis demande à Claude de créer les decks à partir de ton PDF. Ils arrivent dans Revisio tout seuls.',
+    'ins.claudeSettings': 'Réglages Claude', 'ins.keysTitle': 'Raccourcis clavier',
+    'ins.keys': 'Ctrl+O|Importer des fichiers JSON\nCtrl+N|Nouveau deck\nCtrl+F · /|Rechercher dans la bibliothèque\nCtrl+Entrée|Enregistrer (éditeur, fenêtres)\nEspace|Révision : afficher la réponse, puis « Je savais »\n1 · 2|Révision : « À revoir » · « Je savais »\nU|Révision : annuler la dernière note\n1 … 9|Quiz : choisir une réponse\nV · F|Quiz : vrai · faux\nEntrée|Quiz : valider, puis question suivante\nE · S|Modifier la carte · mettre en favori\nÉchap|Quitter la révision, mettre le quiz en pause, fermer une fenêtre',
+
+    'ai.prompt': 'Crée des decks de révision pour l’application Revisio à partir du document que je te fournis.\n\nRéponds uniquement avec du JSON valide, sans texte autour. Pour un seul deck, donne un objet. Pour plusieurs decks (par exemple des flashcards et un quiz, ou un deck par chapitre), donne un tableau JSON qui contient les decks.\n\nFormat d’un deck :\n{ "format": 2, "type": "flashcards" ou "quiz", "title": "…", "subject": "…", "items": [ … ] }\n\nCarte (flashcards) : {"front": "question ou terme", "back": "réponse"}\nQuestion (quiz) :\n- choix unique : {"kind": "single", "question": "…", "options": ["…", "…", "…", "…"], "answer": 0, "explanation": "…"}\n- choix multiples : {"kind": "multi", "question": "…", "options": ["…", "…", "…"], "answer": [0, 2], "explanation": "…"}\n- vrai/faux : {"kind": "truefalse", "question": "…", "answer": true, "explanation": "…"}\n\nRègles :\n- "answer" est la position de la bonne option en partant de 0 (0 = première option). Pour "multi", une liste de positions. Pour "truefalse", true ou false, sans "options".\n- Une idée par carte, recto court, réponse de 1 à 3 phrases.\n- Quiz : 3 à 5 options de longueur proche, distracteurs plausibles, explication courte de la bonne réponse.\n- Reste fidèle au document, n’invente rien.\n- Mise en forme possible : **gras**, *italique*, lignes commençant par "- " pour les listes.',
+    'ai.examples': 'Exemples :',
+
+    'drop.title': 'Dépose tes fichiers', 'drop.json': 'Fichiers .json : import des decks', 'drop.doc': 'PDF, .txt ou .md : création de decks avec Claude',
+
+    'toast.urlCopied': 'Lien copié dans le presse-papiers', 'toast.added': 'Ajouté', 'toast.saved': 'Enregistré', 'toast.deleted': 'Supprimé',
+    'toast.imported.one': '{n} deck importé', 'toast.imported.other': '{n} decks importés', 'toast.exported': 'Deck exporté',
+    'toast.exportedN.one': '{n} fichier exporté', 'toast.exportedN.other': '{n} fichiers exportés', 'toast.colDeleted': 'Collection supprimée', 'toast.moved': 'Deck déplacé',
+    'toast.duplicated': 'Deck dupliqué', 'toast.copied': 'Copié', 'toast.reset': 'Progression réinitialisée', 'toast.deckDeleted': 'Deck supprimé',
+    'toast.favOn': 'Ajouté aux favoris', 'toast.favOff': 'Retiré des favoris', 'toast.promptCopied': 'Consigne copiée : colle-la dans ton IA avec ton document',
+    'toast.backupDone': 'Sauvegarde exportée', 'toast.restored.one': 'Sauvegarde restaurée ({n} deck)', 'toast.restored.other': 'Sauvegarde restaurée ({n} decks)',
+    'toast.oneDoc': 'Un document à la fois : seul le premier est utilisé', 'toast.dropUnsupported': 'Formats acceptés : .json, .pdf, .txt, .md',
+    'toast.claudeAdded': 'Nouveau deck ajouté par Claude : {title}', 'toast.claudeAddedN.one': '{n} nouveau deck ajouté par Claude', 'toast.claudeAddedN.other': '{n} nouveaux decks ajoutés par Claude',
+    'toast.libUpdated': 'Bibliothèque mise à jour', 'toast.noCards': 'Aucune carte à réviser', 'toast.noQuestions': 'Aucune question disponible',
+
+    'issue.dupId': 'Identifiant en double : {id} (un nouvel identifiant a été attribué)',
+    'reason.unreadable': 'entrée illisible', 'reason.front_empty': 'recto vide', 'reason.back_empty': 'verso vide', 'reason.question_empty': 'question vide',
+    'reason.tf_missing': 'réponse vrai/faux manquante', 'reason.options_lt2': 'moins de 2 options', 'reason.option_empty': 'option vide', 'reason.no_correct': 'aucune bonne réponse',
+    'reason.answer_oob': 'position de réponse hors limites (on compte à partir de 0)', 'reason.answer_invalid': 'position de réponse invalide (on compte à partir de 0)',
+    'err.unknown': 'Erreur inconnue', 'err.no_tauri': 'Cette page doit être ouverte dans l’application Revisio.',
+    'err.not_object': 'Le fichier n’est pas un deck (objet JSON attendu)', 'err.unknown_format': 'Format inconnu : il faut une liste "items" (ou "cards" / "questions")',
+    'err.json': 'JSON invalide', 'err.read': 'Lecture impossible', 'err.write': 'Écriture impossible', 'err.file_too_large': 'Fichier trop volumineux (plus de 20 Mo)', 'err.not_utf8': 'Le fichier n’est pas en UTF-8',
+    'err.db_locked': 'Base de données occupée, réessaie', 'err.collection_not_found': 'Collection introuvable', 'err.collection_cycle': 'Impossible de ranger une collection dans elle-même',
+    'err.name_empty': 'Le nom ne peut pas être vide', 'err.title_empty': 'Le titre ne peut pas être vide', 'err.deck_not_found': 'Deck introuvable', 'err.item_not_found': 'Élément introuvable',
+    'err.not_backup': 'Ce fichier n’est pas une sauvegarde Revisio', 'err.api_key_empty': 'Colle une clé API', 'err.no_api_key': 'Aucune clé API enregistrée',
+    'err.pdf_too_large': 'PDF trop lourd (23 Mo maximum). Découpe-le en chapitres.', 'err.text_too_large': 'Texte trop long. Découpe-le en plusieurs fichiers.', 'err.unsupported_file': 'Format non pris en charge (PDF, .txt ou .md)',
+    'err.network': 'Connexion impossible à l’API Claude', 'err.api_key_invalid': 'Clé API refusée : vérifie-la sur console.anthropic.com', 'err.api_forbidden': 'Accès refusé par l’API',
+    'err.too_large': 'Document trop volumineux pour l’API', 'err.rate_limited': 'Trop de requêtes : réessaie dans une minute', 'err.overloaded': 'L’API Claude est surchargée : réessaie dans un instant',
+    'err.api_credit': 'Crédit API insuffisant : ajoute du crédit sur console.anthropic.com', 'err.api_error': 'Erreur de l’API Claude',
+    'err.refusal': 'Claude a refusé de traiter ce document', 'err.max_tokens': 'Réponse trop longue : demande moins d’éléments ou découpe le document',
+    'err.bad_output': 'Réponse de Claude illisible, réessaie', 'err.no_deck': 'Claude n’a produit aucun deck valide', 'err.cancelled': 'Arrêté',
+    'err.claude_desktop_not_found': 'Claude Desktop introuvable', 'err.claude_config_invalid': 'Le fichier de configuration de Claude Desktop est illisible'
+  },
+  en: {
+    'nav.library': 'Library', 'nav.favorites': 'Favorites', 'nav.instructions': 'Instructions', 'nav.settings': 'Settings',
+    'side.collections': 'Collections',
+    'n.decks.one': '{n} deck', 'n.decks.other': '{n} decks',
+    'n.cards.one': '{n} card', 'n.cards.other': '{n} cards',
+    'n.questions.one': '{n} question', 'n.questions.other': '{n} questions',
+
+    'btn.cancel': 'Cancel', 'btn.confirm': 'Confirm', 'btn.import': 'Import', 'btn.new': 'New', 'btn.add': 'Add', 'btn.resume': 'Resume',
+    'btn.copy': 'Copy', 'btn.remove': 'Remove', 'btn.replace': 'Replace', 'btn.addKey': 'Add a key', 'btn.save': 'Save', 'btn.delete': 'Delete',
+    'btn.close': 'Close', 'btn.create': 'Create', 'btn.move': 'Move', 'btn.change': 'Change', 'btn.stop': 'Stop', 'btn.quit': 'Quit', 'btn.finish': 'Done', 'btn.reset': 'Reset',
+
+    'lib.all': 'All decks', 'lib.none': 'No collection', 'lib.importTip': 'Import JSON files (Ctrl+O)', 'lib.search': 'Search decks, cards, questions',
+    'lib.type': 'Deck type', 'lib.typeAll': 'All', 'lib.typeCards': 'Flashcards', 'lib.typeQuiz': 'Quiz',
+    'lib.sort': 'Sort', 'lib.sortName': 'By name', 'lib.sortOpened': 'Recently opened', 'lib.sortUpdated': 'Recently changed',
+    'lib.tags': 'Tags', 'lib.clearTags': 'Clear', 'lib.decks': 'Decks', 'lib.content': 'Content', 'lib.recent': 'Recent',
+    'lib.noResult': 'No results', 'lib.noResultText': 'Nothing matches this search.',
+    'lib.noMatch': 'No deck with these filters', 'lib.noMatchText': 'Change the selected type or tags.',
+    'lib.noDirect': 'No deck directly in this collection: open a sub-collection.', 'lib.emptyCol': 'Empty collection', 'lib.emptyColText': 'Import JSON files or create a deck here.',
+    'pill.weak.one': '{n} to review', 'pill.weak.other': '{n} to review', 'pill.new': 'New', 'pill.done': 'Known',
+    'welcome.title': 'Welcome to Revisio', 'welcome.text': 'Sort your flashcard and quiz decks into collections, study them and take quizzes. Start by importing your JSON files, or let Claude build decks from a course.',
+    'welcome.claude': 'Create with Claude', 'welcome.drop': 'Tip: drop .json files or a PDF straight into the window.', 'welcome.format': 'See the JSON format',
+
+    'col.new': 'New collection', 'col.collapse': 'Collapse', 'col.expand': 'Expand', 'col.noneOption': 'No collection', 'col.menu': 'Collection options',
+    'col.subs': 'Sub-collections', 'col.name': 'Name', 'col.namePh': 'E.g. Semester 3', 'col.parent': 'Inside', 'col.root': 'Top level (none)',
+    'col.help': 'Collections sort your decks. They only exist inside the app, not on disk.',
+    'col.title': 'Collection', 'col.newSub': 'New sub-collection', 'col.up': 'Move up', 'col.down': 'Move down',
+    'col.export': 'Export as JSON', 'col.exportSub': 'One file per deck, sub-collections as folders', 'col.exportPick': 'Choose the folder to export to',
+    'col.delete': 'Delete collection', 'col.deleteSub': 'Decks are not deleted',
+    'col.deleteQ': 'Delete “{name}”?', 'col.deleteText': 'Its decks and sub-collections move up to the parent collection. No deck is deleted.',
+
+    'deck.new': 'New deck', 'deck.newTip': 'Create an empty deck (Ctrl+N)', 'deck.notFound': 'Deck not found', 'deck.notFoundText': 'This deck may have been deleted.',
+    'deck.edit': 'Edit deck', 'deck.editSub': 'Title, subject, collection, tags', 'deck.export': 'Export as JSON', 'deck.exportSub': 'v2 format file, can be imported again',
+    'deck.more': 'More options', 'deck.typeCards': 'Flashcards', 'deck.typeQuiz': 'Quiz', 'deck.created': 'created {d}', 'deck.updated': 'changed {d}',
+    'deck.type': 'Type', 'deck.title': 'Title', 'deck.subject': 'Subject', 'deck.subjectPh': 'E.g. Marketing – Chapter 3 (optional)', 'deck.collection': 'Collection',
+    'deck.tags': 'Tags', 'deck.tagsPh': 'Comma separated, e.g. exam, chapter 3',
+    'deck.move': 'Move to…', 'deck.duplicate': 'Duplicate', 'deck.copyJson': 'Copy JSON', 'deck.copyJsonSub': 'To the clipboard, for an AI or a message',
+    'deck.resetProgress': 'Reset progress', 'deck.resetProgressSub': 'Statistics, paused quiz and attempts of this deck',
+    'deck.delete': 'Delete deck', 'deck.deleteSub': 'With its cards and progress',
+    'deck.copyOf': '{title} (copy)', 'deck.resetQ': 'Reset this deck?', 'deck.resetText': 'Statistics, attempts and the paused quiz of this deck will be cleared. Cards stay.',
+    'deck.deleteQ': 'Delete “{title}”?', 'deck.deleteText': 'The deck, its cards and its progress will be deleted. Export it first if you want to keep a copy.',
+
+    'mode.label': 'Filter', 'mode.all': 'All', 'mode.weak': 'To review', 'mode.unseen': 'Unseen', 'mode.fav': 'Favorites',
+    'mode.cardsLabel': 'Cards to study', 'mode.questionsLabel': 'Quiz questions',
+    'tile.cards': 'Cards', 'tile.known': 'Known', 'tile.weak': 'To review', 'tile.unseen': 'Unseen',
+    'tile.questions': 'Questions', 'tile.seen': 'Seen', 'tile.weakQ': 'To work on', 'tile.best': 'Best score',
+    'flash.reverse': 'Swap front and back', 'flash.reverseSub': 'Show the answer, recall the question', 'flash.shuffle': 'Shuffle cards', 'flash.start': 'Study · {n}',
+    'attempt.all': 'all questions', 'attempt.weak': 'to work on', 'attempt.unseen': 'unseen', 'attempt.fav': 'favorites', 'attempt.exam': 'exam mode', 'attempt.retry': 'mistakes',
+    'quiz.paused': 'Paused quiz', 'quiz.pausedSub': '{a} of {n} answered', 'quiz.examMode': 'Exam mode', 'quiz.examSub': 'No feedback until the end, timer shown',
+    'quiz.newQuiz': 'New quiz', 'quiz.start': 'Start', 'quiz.attempts': 'Last attempts', 'quiz.pausedToast': 'Quiz paused, resume it from the deck',
+
+    'items.cards': 'Cards', 'items.questions': 'Questions', 'items.of': '{a} of {b}', 'items.filter': 'Filter',
+    'items.score': '{ok}/{n} right', 'items.noneMatch': 'No item', 'items.none': 'No item yet. Add some with the Add button.',
+    'kind.tfShort': 'True / False', 'kind.multiShort': 'Multiple choice · {n} options', 'kind.singleShort': '{n} options',
+    'kind.single': 'Single choice', 'kind.multi': 'Multiple choice', 'kind.tf': 'True / False',
+
+    'fav.none': 'No favorites', 'fav.noneText': 'Tap the star while studying, in a quiz or in the editor to keep a card or a question here.',
+    'fav.remove': 'Remove from favorites', 'fav.cards': 'Cards · {n}', 'fav.study': 'Study', 'fav.questions': 'Questions · {n}', 'fav.quiz': 'Take the quiz',
+    'fav.cardsTitle': 'Favorite cards', 'fav.questionsTitle': 'Favorite questions',
+
+    'ed.newCard': 'New card', 'ed.newQuestion': 'New question', 'ed.editCard': 'Edit card', 'ed.editQuestion': 'Edit question',
+    'ed.front': 'Front', 'ed.back': 'Back', 'ed.question': 'Question', 'ed.type': 'Type', 'ed.explanation': 'Explanation', 'ed.explanationPh': 'Why the right answer is right (optional)',
+    'ed.source': 'Source', 'ed.sourcePh': 'E.g. Slides 3, p. 12 (optional)', 'ed.mdHelp': 'Light formatting: **bold**, *italic*, lines starting with "- " for a list. Ctrl+Enter saves.',
+    'ed.statsCard': 'Studied {n} times, known {ok} times.', 'ed.statsQ': 'Answered {n} times, {ok} right.', 'ed.neverCard': 'Never studied.', 'ed.neverQ': 'Never answered.',
+    'ed.fav': 'Favorite', 'ed.addFav': 'Add to favorites', 'ed.reset': 'Reset progress', 'ed.correct': 'Right answer',
+    'ed.optionsSingle': 'Options · tap the circle to mark the right answer', 'ed.optionsMulti': 'Options · tap the circles to mark the right answers',
+    'ed.markCorrect': 'Option {l} is right', 'ed.option': 'Option {l}', 'ed.delOption': 'Delete option {l}', 'ed.addOption': 'Add an option',
+    'ed.delCardQ': 'Delete this card?', 'ed.delQuestionQ': 'Delete this question?', 'ed.delText': 'It will be removed from the deck with its progress.',
+    'ed.resetQ': 'Reset progress?', 'ed.resetText': 'The statistics of this item will be cleared.',
+
+    'imp.pick': 'Choose the JSON files to import', 'imp.title': 'Import', 'imp.titleClaude': 'Decks created by Claude',
+    'imp.conflictLabel': 'Deck already there', 'imp.replace': 'Replace', 'imp.copy': 'Copy', 'imp.skip': 'Skip', 'imp.include': 'Import this deck',
+    'imp.legacy': 'old format, converted', 'imp.conflict': 'A deck with the same id already exists: “{title}”',
+    'imp.invalid.one': '{n} entry skipped', 'imp.invalid.other': '{n} entries skipped', 'imp.entry': 'Entry {n}', 'imp.preview': 'Preview',
+    'imp.into': 'Put in', 'imp.tags': 'Add tags', 'imp.replaceHelp': 'Replace keeps the deck’s place and the progress of cards with the same id.',
+    'imp.commit.one': 'Import {n} deck', 'imp.commit.other': 'Import {n} decks',
+
+    'gen.title': 'Generate with Claude', 'gen.run': 'Generate', 'gen.pick': 'Choose a document', 'gen.pickSub': 'PDF, text or Markdown. You can also drop it into the window.',
+    'gen.kinds': 'Create', 'gen.both': 'Both', 'gen.count': 'Items per deck', 'gen.auto': 'Auto', 'gen.lang': 'Deck language', 'gen.langAuto': 'Same as the document',
+    'gen.split': 'One deck per chapter', 'gen.splitSub': 'If the document has several', 'gen.instructions': 'Instructions (optional)',
+    'gen.instructionsPh': 'E.g. focus on definitions, skip the appendix, exam-level questions',
+    'gen.note': 'Model: {model}. The document is sent to Anthropic’s Claude API and usage is billed to your API account. You can check and rename the decks before importing them.',
+    'gen.running': 'Generating', 'gen.phase.upload': 'Sending the document…', 'gen.phase.thinking': 'Claude is reading the document…', 'gen.phase.writing': 'Writing…',
+    'gen.phase.checking': 'Checking the decks…', 'gen.phaseWriting': 'Writing the cards… {n} characters', 'gen.cancelled': 'Generation stopped.', 'gen.docs': 'Documents',
+
+    'help.intro': 'Three ways to turn a course into decks with Claude:',
+    'help.apiTitle': 'With an API key', 'help.apiText': 'Drop your PDF into Revisio and the decks are created right away. Pay as you go on console.anthropic.com (a few cents to about $0.60 per course).',
+    'help.deskTitle': 'With Claude Desktop (your subscription)', 'help.deskText': 'Connect Revisio to Claude Desktop, then drop your PDF into Claude and ask for decks: they show up here on their own. No extra cost.',
+    'help.anyTitle': 'With any AI', 'help.anyText': 'Copy the instructions, paste them with your document into the AI of your choice, then import the JSON file you get.',
+    'key.title': 'Claude API key', 'key.steps': 'Open the Anthropic console and sign in.\nGo to **API Keys** and create a key.\nCopy it and paste it below.',
+    'key.openConsole': 'Open the console', 'key.privacy': 'The key is kept in the system’s secure keychain (Credential Manager on Windows) and is only used to call the Claude API.',
+    'key.testing': 'Checking the key…', 'key.savedKeychain': 'Key saved in the system keychain', 'key.savedLocal': 'Key saved locally',
+    'key.saveAnyway': 'Save without checking', 'key.removeQ': 'Remove the API key?', 'key.removeText': 'Generating from a PDF will not work until you add a key again.', 'key.removed': 'Key removed',
+
+    'study.left.one': '{n} left', 'study.left.other': '{n} left', 'status.new': 'New', 'status.weak': 'To review', 'status.known': 'Known',
+    'study.reversed': 'swapped', 'study.reveal': 'Show answer', 'study.hintReveal': 'show', 'study.edit': 'Edit', 'study.fav': 'Favorite',
+    'study.again': 'Review again', 'study.againSub': 'comes back later', 'study.knew': 'I knew it', 'study.knewSub': 'next card', 'study.undo': 'Undo last answer',
+    'study.done': 'Session complete', 'study.doneText': '{n} in {d} · {p} % known on the first try.',
+    'study.redoMissed.one': 'Review the missed card', 'study.redoMissed.other': 'Review the {n} missed', 'study.undone': 'Last answer undone', 'study.missedSuffix': 'missed',
+    'key.space': 'Space', 'key.esc': 'Esc', 'key.enter': 'Enter',
+
+    'quiz.qOf': 'Question {i} of {n}', 'quiz.deleted': 'This question was deleted.', 'quiz.next': 'next', 'quiz.multiHint': 'Several answers possible',
+    'quiz.true': 'True', 'quiz.false': 'False', 'quiz.trueKey': 'T', 'quiz.falseKey': 'F', 'quiz.correct': 'Correct', 'quiz.incorrect': 'Incorrect · right answer: {a}', 'quiz.incorrectShort': 'Incorrect',
+    'quiz.source': 'Source', 'quiz.seeResult': 'See the result', 'quiz.nextQ': 'Next question', 'quiz.checkFinish': 'Submit and finish', 'quiz.checkNext': 'Submit and continue',
+    'quiz.check': 'Submit', 'quiz.hintAnswer': 'answer', 'quiz.pause': 'pause',
+    'result.vsLast': 'compared with the last attempt', 'result.retry.one': 'Retry the mistake', 'result.retry.other': 'Retry the {n} mistakes', 'result.restart': 'Start over',
+    'result.review': 'Review', 'result.all': 'All {n}', 'result.wrong': 'Wrong {n}', 'result.right': 'Right {n}', 'result.yours': 'Your answer', 'result.good': 'Right answer', 'result.nothing': 'Nothing here.',
+
+    'set.general': 'General', 'set.lang': 'Language', 'set.theme': 'Theme', 'set.themeAuto': 'Auto', 'set.themeLight': 'Light', 'set.themeDark': 'Dark',
+    'set.study': 'Study', 'set.shuffleQ': 'Shuffle question order', 'set.shuffleO': 'Shuffle answers', 'set.shuffleOSub': 'Avoids remembering where the right answer sits',
+    'set.claude': 'Claude · generate from a PDF', 'set.apiKey': 'API key', 'set.keyKeychain': 'Saved in the system keychain', 'set.keyLocal': 'Saved locally (keychain unavailable)', 'set.keyNone': 'No key',
+    'set.model': 'Model', 'set.modelSub': 'Used to create decks', 'model.opus': 'Claude Opus 5.5 (recommended)', 'model.sonnet': 'Claude Sonnet 5.5 (about half the price)', 'model.haiku': 'Claude Haiku 5.5 (cheapest)',
+    'set.claudeNote': 'API usage is billed per use, separately from a Claude.ai subscription. A 30-page course costs about $0.50 with Opus 5.5.',
+    'desk.title': 'Claude Desktop · connector', 'desk.row': 'Revisio connector', 'desk.checking': 'Checking…', 'desk.notFound': 'Claude Desktop was not found on this computer.',
+    'desk.download': 'Download Claude Desktop', 'desk.connected': 'Connected', 'desk.otherCopy': 'Connected to another copy of Revisio', 'desk.update': 'Update', 'desk.notConnected': 'Not connected yet', 'desk.connect': 'Connect',
+    'desk.snippet': 'Copy the manual configuration', 'desk.snippetSub': 'To paste into claude_desktop_config.json if the automatic setup fails',
+    'desk.howto': 'Once connected, restart Claude Desktop. Then drop your PDF into Claude and write for example: *“Create flashcards and a quiz from this course in Revisio, collection Semester 3 / Marketing”*. The decks show up here on their own. It uses your Claude subscription, no API key needed.',
+    'desk.confirmTitle': 'Connect Revisio to Claude Desktop?', 'desk.confirmText': 'Revisio adds its connector to Claude Desktop’s configuration file ({path}). A backup copy of the file is made first. Restart Claude Desktop afterwards.',
+    'desk.installed': 'Connected. Restart Claude Desktop (Quit, then open it again).', 'desk.removeQ': 'Remove the connector?', 'desk.removeText': 'Claude Desktop will no longer be able to create decks in Revisio.', 'desk.removed': 'Connector removed', 'desk.snippetCopied': 'Configuration copied',
+    'set.data': 'Data', 'set.exportAll': 'Export all decks', 'set.exportAllSub': 'One JSON file per deck, in folders that follow the collections',
+    'set.backup': 'Export a full backup', 'set.backupSub': 'Decks, collections, progress and favorites in one file', 'set.restore': 'Restore a backup', 'set.restoreSub': 'Merged with the current library',
+    'set.restoreQ': 'Restore this backup?', 'set.restoreText': 'Decks from the backup replace the ones with the same id. The rest of your library is kept.', 'set.restoreBtn': 'Restore',
+    'set.openData': 'Open the data folder', 'set.openDataSub': 'An automatic copy of the library is kept every day (the last 10)',
+    'set.danger': 'Danger zone', 'set.resetAll': 'Reset all progress', 'set.resetAllSub': 'Statistics, favorites, attempts. Decks are not touched.',
+    'set.resetAllQ': 'Reset everything?', 'set.resetAllText': 'Statistics of all cards and questions, quiz attempts and favorites will be cleared.', 'set.resetAllBtn': 'Clear everything',
+    'set.about': 'JSON deck format v2 · data stored on this computer',
+
+    'ins.sub': 'The JSON deck format, to follow by hand or to give to an AI.',
+    'ins.aiTitle': 'Have an AI create decks', 'ins.aiText': 'Copy the full instructions (format, rules, examples), paste them into ChatGPT, Claude or another AI with your course, save the answer as a .json file and import it.',
+    'ins.aiBtn': 'Copy for an AI', 'ins.shortTitle': 'In short',
+    'ins.shortList': 'A deck is a **.json** file. Two types: **flashcards** (front / back) and **quiz** (choice questions).\nImport with the **Import** button or by dropping files into the window. A file can also hold a list of decks.\nExport a deck with the ⤓ button on its page, or the whole library from Settings.\nDecks are sorted inside the app with **collections** and **tags**, independently of folders on disk.',
+    'ins.structTitle': 'Deck structure', 'ins.field': 'Field', 'ins.value': 'Value',
+    'ins.structRows': 'format|`2`\ntype|`"flashcards"` or `"quiz"`\ntitle|Deck title\nsubject|Optional. E.g. “Marketing – Chapter 3”\ntags|Optional. List of keywords, e.g. `["exam", "chapter 3"]`\nid|Optional. Deck id: importing a file again with the same id lets you replace the deck and keep progress\nitems|The list of cards or questions',
+    'ins.cardsTitle': 'Flashcards', 'ins.cardsText': 'Each card has a `front` (question or term) and a `back` (answer).',
+    'ins.quizTitle': 'Quiz',
+    'ins.quizList': '`"kind": "single"`: one right answer. `answer` is the **position** of the right option, counting from **0** (0 = first option, 1 = second…).\n`"kind": "multi"`: several right answers. `answer` is a list of positions, e.g. `[0, 2]`.\n`"kind": "truefalse"`: `answer` is `true` or `false`, no `options`.\n`explanation` (why it is right) and `source` (e.g. “Slides 3, p. 12”) are optional.\nCard and question `id`s are optional: Revisio assigns them (c001, q001…).',
+    'ins.mdTitle': 'Formatting', 'ins.mdText': 'Texts accept light formatting: **bold** with `**text**`, *italic* with `*text*`, line breaks (`\\n` in JSON) and lists (lines starting with `- ` or `1. `).',
+    'ins.claudeTitle': 'Directly with Claude',
+    'ins.claudeList': '**API key**: drop a PDF into Revisio, Claude creates the decks and you check them before importing.\n**Claude Desktop**: connect Revisio in Settings, then ask Claude to create decks from your PDF. They show up in Revisio on their own.',
+    'ins.claudeSettings': 'Claude settings', 'ins.keysTitle': 'Keyboard shortcuts',
+    'ins.keys': 'Ctrl+O|Import JSON files\nCtrl+N|New deck\nCtrl+F · /|Search the library\nCtrl+Enter|Save (editor, sheets)\nSpace|Study: show the answer, then “I knew it”\n1 · 2|Study: “Review again” · “I knew it”\nU|Study: undo the last answer\n1 … 9|Quiz: pick an answer\nT · F|Quiz: true · false\nEnter|Quiz: submit, then next question\nE · S|Edit the card · mark as favorite\nEsc|Quit studying, pause the quiz, close a sheet',
+
+    'ai.prompt': 'Create study decks for the Revisio app from the document I give you.\n\nAnswer with valid JSON only, no text around it. For one deck, give an object. For several decks (for example flashcards and a quiz, or one deck per chapter), give a JSON array that contains the decks.\n\nDeck format:\n{ "format": 2, "type": "flashcards" or "quiz", "title": "…", "subject": "…", "items": [ … ] }\n\nCard (flashcards): {"front": "question or term", "back": "answer"}\nQuestion (quiz):\n- single choice: {"kind": "single", "question": "…", "options": ["…", "…", "…", "…"], "answer": 0, "explanation": "…"}\n- multiple choice: {"kind": "multi", "question": "…", "options": ["…", "…", "…"], "answer": [0, 2], "explanation": "…"}\n- true/false: {"kind": "truefalse", "question": "…", "answer": true, "explanation": "…"}\n\nRules:\n- "answer" is the position of the right option counting from 0 (0 = first option). For "multi", a list of positions. For "truefalse", true or false, without "options".\n- One idea per card, short front, answer of 1 to 3 sentences.\n- Quiz: 3 to 5 options of similar length, plausible distractors, a short explanation of the right answer.\n- Stay faithful to the document, do not invent anything.\n- Formatting allowed: **bold**, *italic*, lines starting with "- " for lists.',
+    'ai.examples': 'Examples:',
+
+    'drop.title': 'Drop your files', 'drop.json': '.json files: import decks', 'drop.doc': 'PDF, .txt or .md: create decks with Claude',
+
+    'toast.urlCopied': 'Link copied to the clipboard', 'toast.added': 'Added', 'toast.saved': 'Saved', 'toast.deleted': 'Deleted',
+    'toast.imported.one': '{n} deck imported', 'toast.imported.other': '{n} decks imported', 'toast.exported': 'Deck exported',
+    'toast.exportedN.one': '{n} file exported', 'toast.exportedN.other': '{n} files exported', 'toast.colDeleted': 'Collection deleted', 'toast.moved': 'Deck moved',
+    'toast.duplicated': 'Deck duplicated', 'toast.copied': 'Copied', 'toast.reset': 'Progress reset', 'toast.deckDeleted': 'Deck deleted',
+    'toast.favOn': 'Added to favorites', 'toast.favOff': 'Removed from favorites', 'toast.promptCopied': 'Instructions copied: paste them into your AI with your document',
+    'toast.backupDone': 'Backup exported', 'toast.restored.one': 'Backup restored ({n} deck)', 'toast.restored.other': 'Backup restored ({n} decks)',
+    'toast.oneDoc': 'One document at a time: only the first one is used', 'toast.dropUnsupported': 'Accepted formats: .json, .pdf, .txt, .md',
+    'toast.claudeAdded': 'New deck added by Claude: {title}', 'toast.claudeAddedN.one': '{n} new deck added by Claude', 'toast.claudeAddedN.other': '{n} new decks added by Claude',
+    'toast.libUpdated': 'Library updated', 'toast.noCards': 'No card to study', 'toast.noQuestions': 'No question available',
+
+    'issue.dupId': 'Duplicate id: {id} (a new id was assigned)',
+    'reason.unreadable': 'unreadable entry', 'reason.front_empty': 'empty front', 'reason.back_empty': 'empty back', 'reason.question_empty': 'empty question',
+    'reason.tf_missing': 'missing true/false answer', 'reason.options_lt2': 'fewer than 2 options', 'reason.option_empty': 'empty option', 'reason.no_correct': 'no right answer',
+    'reason.answer_oob': 'answer position out of range (counting starts at 0)', 'reason.answer_invalid': 'invalid answer position (counting starts at 0)',
+    'err.unknown': 'Unknown error', 'err.no_tauri': 'This page must be opened in the Revisio app.',
+    'err.not_object': 'The file is not a deck (a JSON object is expected)', 'err.unknown_format': 'Unknown format: an "items" list is needed (or "cards" / "questions")',
+    'err.json': 'Invalid JSON', 'err.read': 'Cannot read', 'err.write': 'Cannot write', 'err.file_too_large': 'File too large (over 20 MB)', 'err.not_utf8': 'The file is not UTF-8',
+    'err.db_locked': 'Database busy, try again', 'err.collection_not_found': 'Collection not found', 'err.collection_cycle': 'A collection cannot go inside itself',
+    'err.name_empty': 'The name cannot be empty', 'err.title_empty': 'The title cannot be empty', 'err.deck_not_found': 'Deck not found', 'err.item_not_found': 'Item not found',
+    'err.not_backup': 'This file is not a Revisio backup', 'err.api_key_empty': 'Paste an API key', 'err.no_api_key': 'No API key saved',
+    'err.pdf_too_large': 'PDF too large (23 MB max). Split it into chapters.', 'err.text_too_large': 'Text too long. Split it into several files.', 'err.unsupported_file': 'Unsupported format (PDF, .txt or .md)',
+    'err.network': 'Cannot reach the Claude API', 'err.api_key_invalid': 'API key refused: check it on console.anthropic.com', 'err.api_forbidden': 'Access denied by the API',
+    'err.too_large': 'Document too large for the API', 'err.rate_limited': 'Too many requests: try again in a minute', 'err.overloaded': 'The Claude API is overloaded: try again shortly',
+    'err.api_credit': 'Not enough API credit: add credit on console.anthropic.com', 'err.api_error': 'Claude API error',
+    'err.refusal': 'Claude declined to process this document', 'err.max_tokens': 'Answer too long: ask for fewer items or split the document',
+    'err.bad_output': 'Claude’s answer could not be read, try again', 'err.no_deck': 'Claude produced no valid deck', 'err.cancelled': 'Stopped',
+    'err.claude_desktop_not_found': 'Claude Desktop not found', 'err.claude_config_invalid': 'Claude Desktop’s configuration file cannot be read'
+  }
+};
+
+const EXAMPLES = {
+  fr: {
+    cards: '{\n  "format": 2,\n  "type": "flashcards",\n  "title": "Marketing – Le mix marketing",\n  "subject": "Marketing – Chapitre 3",\n  "tags": ["examen"],\n  "items": [\n    {"front": "Que désignent les **4P** ?", "back": "Produit, Prix, Place (distribution), Promotion."},\n    {"front": "Positionnement", "back": "La place qu’une marque veut occuper dans l’esprit des clients, par rapport aux concurrents."}\n  ]\n}',
+    quiz: '{\n  "format": 2,\n  "type": "quiz",\n  "title": "Marketing – Quiz du chapitre 3",\n  "subject": "Marketing – Chapitre 3",\n  "items": [\n    {"kind": "single", "question": "Lequel n’est pas un des 4P ?", "options": ["Produit", "Prix", "Personnel", "Promotion"], "answer": 2, "explanation": "Les 4P sont Produit, Prix, Place et Promotion."},\n    {"kind": "multi", "question": "Quels éléments relèvent de la promotion ?", "options": ["Publicité", "Packaging", "Relations presse"], "answer": [0, 2]},\n    {"kind": "truefalse", "question": "Le prix fait partie du mix marketing.", "answer": true}\n  ]\n}'
+  },
+  en: {
+    cards: '{\n  "format": 2,\n  "type": "flashcards",\n  "title": "Marketing – The marketing mix",\n  "subject": "Marketing – Chapter 3",\n  "tags": ["exam"],\n  "items": [\n    {"front": "What are the **4Ps**?", "back": "Product, Price, Place (distribution), Promotion."},\n    {"front": "Positioning", "back": "The place a brand wants to hold in customers’ minds compared with competitors."}\n  ]\n}',
+    quiz: '{\n  "format": 2,\n  "type": "quiz",\n  "title": "Marketing – Chapter 3 quiz",\n  "subject": "Marketing – Chapter 3",\n  "items": [\n    {"kind": "single", "question": "Which one is not one of the 4Ps?", "options": ["Product", "Price", "People", "Promotion"], "answer": 2, "explanation": "The 4Ps are Product, Price, Place and Promotion."},\n    {"kind": "multi", "question": "Which ones belong to promotion?", "options": ["Advertising", "Packaging", "Public relations"], "answer": [0, 2]},\n    {"kind": "truefalse", "question": "Price is part of the marketing mix.", "answer": true}\n  ]\n}'
+  }
+};
+
+let LANG = 'fr';
+function setLang(l) {
+  LANG = I18N[l] ? l : 'fr';
+  document.documentElement.lang = LANG;
+  try { localStorage.setItem('revisio.lang', JSON.stringify(LANG)); } catch (e) { /* ignore */ }
+}
+const hasT = key => Object.prototype.hasOwnProperty.call(I18N[LANG], key) || Object.prototype.hasOwnProperty.call(I18N.fr, key);
+function t(key, p) {
+  let s = I18N[LANG][key];
+  if (s == null) s = I18N.fr[key];
+  if (s == null) return key;
+  if (p) s = s.replace(/\{(\w+)\}/g, (m, k) => (p[k] != null ? p[k] : m));
+  return s;
+}
+/* French uses the singular for 0 and 1, English only for 1. */
+function tn(key, n, p) {
+  const one = LANG === 'fr' ? n <= 1 : n === 1;
+  return t(key + (one ? '.one' : '.other'), Object.assign({ n }, p));
+}

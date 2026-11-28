@@ -1,0 +1,15 @@
+{
+  "name": "revisio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Flashcards et quiz de révision, application de bureau (Tauri + Rust)",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icons": "tauri icon app-icon.svg"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

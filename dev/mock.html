@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisio (mock)</title>
+<script>
+  /* Development page: loads the real interface with a fake backend (mock.js). Cache-busted on every load. */
+  document.documentElement.dataset.theme = 'light';
+  window.__v = Date.now();
+  ['base', 'app'].forEach(function (n) { document.write('<link rel="stylesheet" href="../ui/' + n + '.css?v=' + window.__v + '">'); });
+</script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" aria-label="Navigation">
+    <div class="side-brand"><span class="logo" id="brandLogo"></span>Revisio</div>
+    <nav id="sideNav"></nav>
+    <div class="side-index" id="sideIndex"></div>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <main class="main" id="main" tabindex="-1"></main>
+  <nav class="tabbar" id="tabbar" aria-label="Navigation"></nav>
+</div>
+<div id="layers"></div>
+<div class="drop" id="drop" aria-hidden="true"><div class="drop-box"><h3 id="dropTitle"></h3><p id="dropText"></p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+<script>
+  ['mock.js', '../ui/util.js', '../ui/i18n.js', '../ui/app.js'].forEach(function (s) {
+    document.write('<script src="' + s + '?v=' + window.__v + '"><\/script>');
+  });
+</script>
+</body>
+</html>

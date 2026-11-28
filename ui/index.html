@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Revisio</title>
+<script>try{var m=JSON.parse(localStorage.getItem('revisio.theme')||'"auto"');document.documentElement.dataset.theme=(m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}</script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" aria-label="Navigation">
+    <div class="side-brand"><span class="logo" id="brandLogo"></span>Revisio</div>
+    <nav id="sideNav"></nav>
+    <div class="side-index" id="sideIndex"></div>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <main class="main" id="main" tabindex="-1"></main>
+  <nav class="tabbar" id="tabbar" aria-label="Navigation"></nav>
+</div>
+<div id="layers"></div>
+<div class="drop" id="drop" aria-hidden="true"><div class="drop-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><h3 id="dropTitle"></h3><p id="dropText"></p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+<script src="util.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

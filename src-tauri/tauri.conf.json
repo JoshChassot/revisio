@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Revisio",
+  "version": "1.0.0",
+  "identifier": "ch.revisio.desktop",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Revisio",
+        "width": 1220,
+        "height": 840,
+        "minWidth": 400,
+        "minHeight": 560,
+        "center": true,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Education",
+    "shortDescription": "Flashcards et quiz de révision",
+    "longDescription": "Revisio : decks de flashcards et de quiz rangés en collections, import/export JSON, génération de decks depuis un PDF avec Claude.",
+    "copyright": "Revisio",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "languages": ["French", "English"],
+        "displayLanguageSelector": false
+      },
+      "wix": {
+        "language": ["fr-FR", "en-US"]
+      }
+    }
+  }
+}
